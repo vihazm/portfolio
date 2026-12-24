@@ -20,10 +20,7 @@ function useTypewriter(messages) {
   const [text, setText] = useState("");
 
   useEffect(() => {
-    if (reduce) {
-      setText(messages[0]);
-      return;
-    }
+    if (reduce) return;
     let i = 0;
     let n = 0;
     let typing = true;
@@ -55,7 +52,7 @@ function useTypewriter(messages) {
     return () => clearTimeout(timer);
   }, [messages, reduce]);
 
-  return text;
+  return reduce ? messages[0] : text;
 }
 
 export function ConstructionNotice() {
