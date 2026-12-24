@@ -26,7 +26,7 @@ src/
   components/     Shared UI, plus home/, about/ and projects/ sections
   data/           Editable content: profile.js, projects.js
   lib/motion.js   Shared animation loop and helpers
-  lib/effects/    One file per effect (light, statement, spheres, lamps, tech-stack beam, scroll)
+  lib/effects/    One file per effect (light, statement, threads, spheres, tech-stack beam, scroll)
 public/
   resources/      Images referenced by data/ (portraits, project screenshots)
 ```

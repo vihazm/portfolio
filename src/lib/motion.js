@@ -14,11 +14,16 @@ const subscribers = new Set();
 let frame = 0;
 let last = 0;
 
-/* Window size and scroll position, read once per frame so no effect has to ask the page. */
+/* Window size and scroll position, so no effect has to ask the page. The size is only read when it changes. */
 export const view = { y: 0, width: 0, height: 0 };
+
+let resized = true;
+if (typeof window !== "undefined") window.addEventListener("resize", () => (resized = true));
 
 function readView() {
   view.y = window.scrollY;
+  if (!resized) return;
+  resized = false;
   view.width = window.innerWidth;
   view.height = window.innerHeight;
 }

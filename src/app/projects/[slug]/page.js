@@ -32,14 +32,6 @@ function splitDecision(text) {
 }
 
 function Links({ project }) {
-  if (project.inProgress) {
-    return (
-      <span className="wip">
-        <i />
-        In development. Repository and demo to follow.
-      </span>
-    );
-  }
   const external = { target: "_blank", rel: "noopener noreferrer" };
   return (
     <>
@@ -48,9 +40,17 @@ function Links({ project }) {
           Live demo <ArrowOut />
         </a>
       )}
-      <a className={project.liveUrl ? "btn alt" : "btn"} href={project.githubUrl} {...external}>
-        GitHub repo <ArrowOut />
-      </a>
+      {project.githubUrl && (
+        <a className={project.liveUrl ? "btn alt" : "btn"} href={project.githubUrl} {...external}>
+          GitHub repo <ArrowOut />
+        </a>
+      )}
+      {project.inProgress && (
+        <span className="wip">
+          <i />
+          In development. Demo to follow.
+        </span>
+      )}
     </>
   );
 }

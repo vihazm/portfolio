@@ -7,6 +7,7 @@ import { solidWhenScrolled } from "@/lib/effects/scroll";
 import { useMotion } from "@/lib/motion";
 import { arrive, navigation } from "@/lib/navigation";
 import ContactMenu from "./ContactMenu";
+import Wordmark from "./Wordmark";
 
 const pages = [
   { href: "/", label: "Home" },
@@ -33,10 +34,7 @@ export default function SiteHeader() {
   return (
     <header ref={ref}>
       <div className="w">
-        <Link className="me" href="/" transitionTypes={["page"]} aria-label="Vihas Sanchith, home">
-          <span className="long">Vihas Sanchith</span>
-          <span className="short">Vihas</span>
-        </Link>
+        <Wordmark />
         <nav aria-label="Main">
           {pages.map(({ href, label }) => {
             const active = pathname === href || (href === "/projects" && inProject);

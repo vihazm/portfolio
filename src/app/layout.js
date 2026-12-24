@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={interTight.variable}>
       <body>
         <noscript>
-          <style>{".rv,.fr .de,.field li{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+          <style>{".rv,.fr .de,.field li,.band li{opacity:1!important;transform:none!important;filter:none!important}"}</style>
         </noscript>
         <Light />
         <SiteHeader />

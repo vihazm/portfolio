@@ -278,7 +278,7 @@ export function glass(root, scope) {
   let pending = 0;
   let last = performance.now();
   scope.live((ms, dt) => {
-    if (!place.isNear(160)) return;
+    if (!place.isNear(-8)) return;
     if (!running && place.top < view.height * 0.72) {
       running = true;
       field.classList.add("on");

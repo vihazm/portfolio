@@ -1,19 +1,40 @@
 export const projects = [
   {
     slug: "sprpta-complaints",
-    shortTitle: "SPRPTA Complaints",
+    shortTitle: "SPRPTA CRMS",
     year: "2026/27",
     kind: "Group project, real client",
-    title: "SPRPTA Public Complaint and Suggestion Management System",
+    title: "SPRPTA CRMS",
+    leadImage: "/resources/sprpta/login.webp",
     inProgress: true,
     summary:
-      "One place for the Southern Provincial Road Passenger Transport Authority to receive, track and resolve public complaints and suggestions about bus and trishaw services.",
-    tags: ["Next.js", "Python/FastAPI", "PostgreSQL", "pgvector"],
+      "SPRPTA Complaint and Recommendation Management System. One place for the Southern Provincial Road Passenger Transport Authority to receive, track and resolve public complaints and recommendations about bus and trishaw services.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "pgvector", "Ollama"],
     status: "2026/2027, Group project (real client), In progress",
+    githubUrl: "https://github.com/vihazm/sprpta-system.git",
     problem:
-      "Complaints about bus and trishaw services in Galle, Matara and Hambantota reach our client, the Southern Provincial Road Passenger Transport Authority (SPRPTA) in Sri Lanka by email, letter, WhatsApp and SMS. They are handled by hand, with no consistent tracking, deadlines or record of what was decided. This system gives the authority one place to manage the whole process.",
+      "Complaints and recommendations about bus and trishaw services in Galle, Matara and Hambantota reach our client, the Southern Provincial Road Passenger Transport Authority (SPRPTA) in Sri Lanka, by email, letter, WhatsApp, SMS, phone and in person. They are handled by hand, with no consistent tracking, deadlines or record of what was decided. This system gives the authority one place to manage the whole process.",
     role:
-      "Developed by a team of 6 students. I am tasked with building the Admin module and the common login and landing page. I also run the team's GitHub workflow, reviewing, testing and merging everyone's work.",
+      "I lead a team of six students. I attended all the project meetings and prepared the project documents. I built the Admin module, the common login and landing page, messaging, password reset for complainants and the core database tables. I also run the team's GitHub workflow, reviewing, testing and merging everyone's work. In the admin area I built user and master data management, statistics and reports, message templates, system health monitoring, time targets, rating values and usage logs. A teammate built policy document management, which currently runs in development only.",
+    decisions: [
+      "Next.js with a separate FastAPI backend — Python suits the AI and PDF work, while Next.js checks page access on the server and forwards API requests to the backend. The backend uses SQLAlchemy with PostgreSQL and is tested with pytest.",
+      "A clear path for every case — A complainant submits through the portal, or Level 1 staff enter the complaint. Level 1 checks it, sets its severity and forwards it to the right area. The Level 2 area officer decides it or escalates it, implementing staff carry out the decision and Level 2 approves the result. Escalated cases are decided and approved only by the Level 3 Chairman.",
+      "Time targets and duplicate checks — Each severity has a number of days to forward, decide and close, which drive the due-soon and overdue flags. Complaints about the same vehicle from the last 30 days are compared by wording, date, time, category and route. Close matches need a Level 1 decision, and nothing is merged automatically.",
+      "Auto-fill that doesn't guess — The entry form reads details from a message, email or photo, fills in only what is written there and keeps the original. It still needs testing on real phone photos.",
+      "AI on local models — Models run locally through Ollama, with pgvector storing embeddings of policy clauses so the system can find the ones closest in meaning to a complaint. PyMuPDF reads policy PDFs and text in photos, and personal numbers and emails are stripped before text reaches the AI.",
+      "Security built in — Passwords are hashed with Argon2, sessions expire and accounts lock after repeated failed logins. Verification codes are time-limited, permissions are checked on the server, uploaded files are checked, the audit log can't be edited and a daily backup script is included.",
+    ],
+    challenges:
+      "An update to Level 1 had been built on an outdated copy of the main branch, and its features had drifted from how the system worked, so merging it wasn't safe. I set out what to keep, change and drop, and it was rebuilt on the current code in separate pull requests, which I reviewed and tested before release. Next time I would have everyone update from main regularly and merge in small pieces, so work can't drift that far.",
+    outcome:
+      "Work started on 7 November 2026 and is due at the end of February 2027. As of 23 December, about 89% of the 66 planned features were complete, with 657 automated tests passing. The full complaint flow, the complainant and ground staff portals and the admin area all work, while AI suggestions run in development only. The client has seen the system and given an initial thumbs-up. Still to come are the AI features outside development, Sinhala and Tamil checks on every screen, SMS messaging, team ratings and summaries for the Chairman.",
+    images: [
+      { src: "/resources/sprpta/office-staff-dashboard.webp", alt: "SPRPTA CRMS office staff dashboard with quick complaint entry" },
+      { src: "/resources/sprpta/area-officer-dashboard.webp", alt: "SPRPTA CRMS area officer dashboard with the case list" },
+      { src: "/resources/sprpta/create-account.webp", alt: "SPRPTA CRMS create account screen for complainants" },
+      { src: "/resources/sprpta/admin-dashboard.webp", alt: "SPRPTA CRMS system administrator dashboard" },
+      { src: "/resources/sprpta/login.webp", alt: "SPRPTA CRMS sign-in page" },
+    ],
   },
   {
     slug: "homehero",

@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={ref}>
       <div className="big" aria-hidden="true">
-        Vihas
+        <span>V</span>ihas
       </div>
       <Image
         className="man"

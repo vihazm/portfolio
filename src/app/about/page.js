@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Exploring from "@/components/about/Exploring";
+import HowIWork from "@/components/about/HowIWork";
 import Technologies from "@/components/about/Technologies";
 import InView from "@/components/InView";
 import PageShell from "@/components/PageShell";
-import ScrubLine from "@/components/ScrubLine";
 import { profile } from "@/data/profile";
 
 export const metadata = {
@@ -48,17 +48,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec how">
-        <div className="w">
-          <h3>How I work</h3>
-          <ol className="pr">
-            {profile.principles.map((principle) => (
-              <ScrubLine key={principle} text={principle} />
-            ))}
-          </ol>
-        </div>
-      </section>
-
+      <HowIWork />
       <Technologies />
       <Exploring />
     </PageShell>

@@ -207,12 +207,135 @@ header.s .w {
 }
 
 .me {
-  font-weight: 500;
-  font-size: 18px;
-  letter-spacing: -.02em;
+  justify-self: start;
   min-height: 44px;
   display: flex;
   align-items: center;
+}
+
+/* The name, written in light. --u is how long the pen takes for one unit of the drawing.
+   Lengths are given in px, because browsers do not animate a calculated value without a unit. */
+.sign {
+  --u: .42ms;
+  --gap: 1100;
+  display: block;
+  height: 44px;
+  overflow: visible;
+  fill: none;
+  stroke: url(#ink);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* what the pen follows, so the name can always be read */
+.sign .trace {
+  stroke: #9fc4e6;
+  stroke-opacity: .2;
+}
+
+.sign .ink path:not(.dab) {
+  stroke-dasharray: calc((var(--len) + 2)*1px) calc(var(--gap)*1px);
+}
+
+.sign .dab {
+  stroke-width: 19;
+}
+
+.sign.first .ink path:not(.dab) {
+  --gap: 9999;
+  animation: write-name calc(var(--len)*var(--u)) calc(.35s + var(--from)*var(--u)) linear backwards;
+}
+
+.sign.first .ink .dab {
+  animation: dab .35s calc(.35s + var(--from)*var(--u)) var(--e) backwards;
+}
+
+/* The old ink runs out ahead of the pen while the new follows, so the name is never gone. */
+.sign.again {
+  --u: .27ms;
+}
+
+.sign.again .ink path:not(.dab) {
+  animation: rewrite-name calc((var(--len) + var(--gap))*var(--u)) calc(var(--from)*var(--u)) linear;
+}
+
+.sign .nib {
+  stroke: #fff;
+  opacity: 0;
+}
+
+.sign .wide {
+  stroke: #8cc8ff;
+  stroke-width: 44;
+  stroke-opacity: .28;
+}
+
+.sign:is(.first, .again) .nib {
+  opacity: 1;
+}
+
+.sign .nib path {
+  opacity: 0;
+  stroke-dasharray: 46 9999;
+}
+
+.sign .nib path:not(.dab) {
+  --lead: .35s;
+}
+
+.sign.again .nib path:not(.dab) {
+  --lead: calc(var(--gap)*var(--u));
+}
+
+.sign:is(.first, .again) .nib path:not(.dab) {
+  animation: nib calc(var(--len)*var(--u)) calc(var(--lead) + var(--from)*var(--u)) linear;
+}
+
+.sign.first .trace {
+  animation: hold calc(.9s + var(--all)*var(--u));
+}
+
+.sign.again .trace {
+  animation: hold calc(.1s + (var(--all) + var(--gap))*var(--u));
+}
+
+@keyframes write-name {
+  from {
+    stroke-dashoffset: calc((var(--len) + 12)*1px);
+  }
+}
+
+@keyframes rewrite-name {
+  to {
+    stroke-dashoffset: calc((var(--len) + 2 + var(--gap))*-1px);
+  }
+}
+
+@keyframes dab {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nib {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 46px;
+  }
+  4%, 92% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: calc((46 - var(--len))*1px);
+  }
+}
+
+@keyframes hold {
+  to {
+    stroke-opacity: .2;
+  }
 }
 
 .short {
@@ -578,6 +701,11 @@ nav a[data-on] {
   will-change: transform;
 }
 
+/* The V leans over the dot of the i, so it needs a little more room than the other letters. */
+.big span {
+  margin-right: .045em;
+}
+
 @keyframes nm {
   from {
     opacity: 0;
@@ -940,15 +1068,6 @@ nav a[data-on] {
   box-shadow: 0 0 0 2px #d5ebff, 0 0 80px 14px #8cc4f7a0;
 }
 
-.wd {
-  color: #56616f;
-  transition: color .5s;
-}
-
-.wd.on {
-  color: var(--fg);
-}
-
 /* home: work */
 .stack {
   padding-bottom: 12svh;
@@ -1167,24 +1286,80 @@ footer li b {
   max-width: 30em;
 }
 
-.pr li {
-  font-size: clamp(33px, 5.4vw, 88px);
-  letter-spacing: -.05em;
-  line-height: 1.02;
-  font-weight: 500;
-  padding-block: .24em;
-}
-
+/* about: how I work, one set of threads that takes a new shape for each principle */
 .how {
-  padding-top: 0;
+  height: 430svh;
 }
 
-.how h3 {
-  color: var(--mu);
-  margin-bottom: 18px;
+.how .pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
 }
 
-/* about: the last two sections are each one screen tall; spheres and lamps take what the titles leave */
+.how canvas {
+  position: absolute;
+  inset: 84px 0 auto;
+  width: 100%;
+  height: calc(100% - 84px - 190px);
+}
+
+.how .w {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 104px 46px;
+}
+
+.how h2 {
+  font-size: clamp(38px, min(4.6vw, 8svh), 64px);
+}
+
+.how ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.how li {
+  --p: 0;
+  position: relative;
+  padding-top: 24px;
+  min-height: 116px;
+  font-size: clamp(22px, min(2.35vw, 4.6svh), 36px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: #8592a1;
+  transition: color .6s;
+}
+
+.how li.on {
+  color: var(--fg);
+}
+
+.how li::before,
+.how li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff1f;
+}
+
+.how li::after {
+  background: linear-gradient(90deg, var(--ac), #e9f4ff);
+  box-shadow: 0 0 14px #7fb8ee80;
+  transform: scaleX(var(--p));
+  transform-origin: 0 0;
+}
+
+/* about: the last two sections are each one screen tall; spheres and panels take what the titles leave */
 .gsec,
 .stg {
   display: flex;
@@ -1193,14 +1368,15 @@ footer li b {
   padding-block: 92px 28px;
 }
 
-.gsec>.w {
+.gsec>.w,
+.stg>.w {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .gsec>.w,
-.stg .w {
+.stg>.w {
   width: 100%;
 }
 
@@ -1209,13 +1385,8 @@ footer li b {
   font-size: clamp(38px, min(4.6vw, 8svh), 64px);
 }
 
-.stg .hd h2 {
-  margin-bottom: 0;
-}
-
 /* about: technologies as glass, lit by the cursor */
-.gsec .hd,
-.stg .hd {
+.gsec .hd {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1341,62 +1512,1149 @@ footer li b {
   pointer-events: none;
 }
 
-/* about: currently exploring, under the lamps */
-.stg {
-  padding-bottom: 0;
-  overflow: hidden;
+/* about: currently exploring, a band of panels that open one at a time */
+.stg>.w>h2 {
+  margin-bottom: clamp(22px, 4svh, 38px);
 }
 
-.stage {
+.band {
+  --g: 3.5;
+  --k: calc(1 - 1/var(--g));
+  --move: 1.05s cubic-bezier(.5, .05, .12, 1);
   position: relative;
   flex: 1;
-  display: grid;
-  margin-top: clamp(44px, 8svh, 72px);
+  min-height: 300px;
+  max-height: 760px;
+  border-radius: 28px;
+  overflow: clip;
+  background: linear-gradient(#ffffff0a, #ffffff03);
+  box-shadow: inset 0 0 0 1px #ffffff14, inset 0 1px 0 #cfe6fb2e, 0 50px 90px -40px #000;
 }
 
-.stage .w {
-  display: grid;
-}
-
-.stage canvas {
+/* Every panel is always as large as an open one (--g times a closed one). The panel hides what is
+   past its start, the button what is past its end, and the box inside stays put. Opening one
+   is therefore nothing but sliding, which the graphics chip does on its own. */
+.band li {
+  --art: clamp(260px, min(31.5vw, 58svh), 500px);
+  --after: 0;
+  --shut: 1;
   position: absolute;
-  left: 0;
-  top: -90px;
-  width: 100%;
-  height: calc(100% + 90px);
+  inset: 0 auto 0 0;
+  width: calc(100%*var(--g)/(var(--n) - 1 + var(--g)));
+  overflow: clip;
+  contain: layout paint;
   pointer-events: none;
+  translate: calc(100%*(var(--i)/var(--g) + var(--after)*var(--k))) 0;
 }
 
-.stage ul {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  min-height: 340px;
+.band .on {
+  --shut: 0;
 }
 
-.stage li {
-  --l: 0;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  text-align: center;
-  padding: 0 10px 74px;
+.band .on~li {
+  --after: 1;
 }
 
-.stage span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.6em;
+.band li+li {
+  box-shadow: inset 1px 0 #ffffff12;
+}
+
+.band button,
+.band .box,
+.band .fig,
+.band .cap {
+  position: absolute;
+  inset: 0;
+}
+
+.band :is(button, .box, .fig, .cap),
+.band .box::before {
+  transition: translate var(--move);
+}
+
+.band button {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  overflow: clip;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  text-align: left;
+  translate: calc(-100%*var(--shut)*var(--k)) 0;
+}
+
+.band .box {
+  translate: calc(100%*var(--shut)*var(--k)) 0;
+}
+
+.band .fig,
+.band .box::before {
+  translate: calc(-50%*var(--shut)*var(--k)) 0;
+}
+
+.band button:focus-visible {
+  outline-offset: -6px;
+  border-radius: 24px;
+}
+
+/* the light inside the open panel */
+.band .box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 46% at 50% 42%, #7fb8ee38, transparent),
+    linear-gradient(#7fb8ee1c, transparent 70%);
+  opacity: 0;
+  transition: opacity .9s, translate var(--move);
+}
+
+.band .on .box::before {
+  opacity: 1;
+}
+
+.band li:not(.on) button:hover .box::before {
+  opacity: .5;
+}
+
+.band b {
+  position: absolute;
+  left: clamp(12px, 1.4vw, 22px);
+  bottom: 26px;
+  width: 6.4em;
+  font-size: clamp(14.5px, 1.2vw, 18px);
   font-weight: 500;
-  font-size: clamp(19px, 1.62vw, 25px);
-  letter-spacing: -.03em;
-  line-height: 1.17;
-  max-width: 8.4em;
-  text-wrap: balance;
-  color: color-mix(in srgb, #fff calc(var(--l)*100%), #8592a1);
-  text-shadow: 0 0 calc(var(--l)*30px) rgb(160 206 248/calc(var(--l)*.75));
-  transform: translateY(calc(var(--l)*-6px));
+  letter-spacing: -.025em;
+  line-height: 1.14;
+  color: #a3b0be;
+  transform-origin: 0 100%;
+  transition: transform var(--move), color .7s;
+}
+
+.band .on b {
+  color: #fff;
+  transform: scale(1.75);
+}
+
+/* how long the open panel has left */
+.band i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ac), #e9f4ff);
+  box-shadow: 0 0 16px #7fb8ee;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity .5s;
+}
+
+.band .on i {
+  opacity: 1;
+  animation: time-left 5.6s linear both;
+}
+
+.band :is(.on i, .play .art *) {
+  animation-play-state: paused;
+}
+
+.band.live :is(.on i, .play .art *) {
+  animation-play-state: running;
+}
+
+@media (hover: hover) {
+  .band.live .on button:hover i {
+    animation-play-state: paused;
+  }
+}
+
+.band.live .on button:focus-visible i {
+  animation-play-state: paused;
+}
+
+@keyframes time-left {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* the graphics */
+.art {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: var(--art);
+  max-width: none;
+  margin-left: calc(var(--art)/-2);
+  translate: 0 -50%;
+  scale: .33;
+  opacity: .62;
+  overflow: visible;
+  fill: none;
+  stroke: #a9cdee;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: scale var(--move), opacity .8s;
+}
+
+.on .art {
+  scale: 1;
+  opacity: 1;
+}
+
+.art * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Lines that draw themselves are measured in the picture's own units. */
+.art [pathLength] {
+  vector-effect: none;
+}
+
+.art .gl {
+  fill: url(#glass);
+  stroke: #a9cdeeb3;
+}
+
+.art .solid {
+  fill: #121c27;
+}
+
+.art .lit {
+  fill: url(#glass-lit);
+  stroke: #e4f2ff;
+}
+
+.art .hi {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.art .fe~.hi {
+  stroke: #16283a;
+}
+
+.art .tag {
+  fill: #16283a;
+  stroke: none;
+}
+
+.art .pill {
+  fill: #a9cdee1f;
+  stroke: none;
+}
+
+.art .fn {
+  opacity: 0;
+  transition: opacity .7s;
+}
+
+.on .art .fn {
+  opacity: .85;
+  transition-delay: .25s;
+}
+
+.art .dot {
+  stroke-width: 5;
+}
+
+.art .dash {
+  stroke: #a9cdee73;
+  stroke-dasharray: 3 7;
+}
+
+.art .lit+.fn {
+  stroke: #17293b;
+  opacity: 1;
+}
+
+/* frontend: one screen settles into another layout */
+.art .fe {
+  fill: url(#glass);
+}
+
+.art .fe.a {
+  x: 36px;
+  y: 66px;
+  width: 178px;
+  height: 96px;
+  fill: url(#glass-lit);
+  stroke: #e4f2ff;
+}
+
+.art .fe.b {
+  x: 226px;
+  y: 66px;
+  width: 98px;
+  height: 96px;
+}
+
+.art .fe.c {
+  x: 36px;
+  y: 174px;
+  width: 88px;
+  height: 50px;
+}
+
+.art .fe.d {
+  x: 136px;
+  y: 174px;
+  width: 88px;
+  height: 50px;
+}
+
+.art .fe.e {
+  x: 236px;
+  y: 174px;
+  width: 88px;
+  height: 50px;
+}
+
+.play .art .fe {
+  animation-duration: 5.6s;
+  animation-timing-function: cubic-bezier(.5, 0, .25, 1);
+  animation-iteration-count: infinite;
+}
+
+.play .art .fe.a {
+  animation-name: fe-a;
+}
+
+.play .art .fe.b {
+  animation-name: fe-b;
+}
+
+.play .art .fe.c {
+  animation-name: fe-c;
+}
+
+.play .art .fe.d {
+  animation-name: fe-d;
+}
+
+.play .art .fe.e {
+  animation-name: fe-e;
+}
+
+/* One block moves out of the way of the next, and none ever crosses another. */
+@keyframes fe-a {
+  0%, 4% {
+    x: 36px;
+    y: 66px;
+    width: 178px;
+    height: 96px;
+  }
+  11.6%, 26.8% {
+    x: 36px;
+    y: 66px;
+    width: 88px;
+    height: 96px;
+  }
+  34.4%, 67.6% {
+    x: 36px;
+    y: 66px;
+    width: 88px;
+    height: 158px;
+  }
+  75.2%, 90.4% {
+    x: 36px;
+    y: 66px;
+    width: 88px;
+    height: 96px;
+  }
+  98%, 100% {
+    x: 36px;
+    y: 66px;
+    width: 178px;
+    height: 96px;
+  }
+}
+
+@keyframes fe-b {
+  0%, 4% {
+    x: 226px;
+    y: 66px;
+    width: 98px;
+    height: 96px;
+  }
+  11.6% {
+    x: 136px;
+    y: 66px;
+    width: 188px;
+    height: 96px;
+  }
+  19.2%, 82.8% {
+    x: 136px;
+    y: 66px;
+    width: 188px;
+    height: 62px;
+  }
+  90.4% {
+    x: 136px;
+    y: 66px;
+    width: 188px;
+    height: 96px;
+  }
+  98%, 100% {
+    x: 226px;
+    y: 66px;
+    width: 98px;
+    height: 96px;
+  }
+}
+
+@keyframes fe-c {
+  0%, 19.2% {
+    x: 36px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+  26.8% {
+    x: 136px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+  34.4%, 67.6% {
+    x: 136px;
+    y: 140px;
+    width: 88px;
+    height: 38px;
+  }
+  75.2% {
+    x: 136px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+  82.8%, 100% {
+    x: 36px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+}
+
+@keyframes fe-d {
+  0%, 11.6% {
+    x: 136px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+  19.2% {
+    x: 136px;
+    y: 140px;
+    width: 88px;
+    height: 38px;
+  }
+  26.8%, 75.2% {
+    x: 236px;
+    y: 140px;
+    width: 88px;
+    height: 38px;
+  }
+  82.8% {
+    x: 136px;
+    y: 140px;
+    width: 88px;
+    height: 38px;
+  }
+  90.4%, 100% {
+    x: 136px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+}
+
+@keyframes fe-e {
+  0%, 11.6% {
+    x: 236px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+  19.2%, 34.4% {
+    x: 236px;
+    y: 190px;
+    width: 88px;
+    height: 34px;
+  }
+  42%, 60% {
+    x: 136px;
+    y: 190px;
+    width: 188px;
+    height: 34px;
+  }
+  67.6%, 82.8% {
+    x: 236px;
+    y: 190px;
+    width: 88px;
+    height: 34px;
+  }
+  90.4%, 100% {
+    x: 236px;
+    y: 174px;
+    width: 88px;
+    height: 50px;
+  }
+}
+
+/* mobile: two screens slip behind and out again, and the feed moves on */
+.play .art .ph1 {
+  animation: from-right 5.6s cubic-bezier(.45, 0, .2, 1) infinite;
+}
+
+.play .art .ph2 {
+  animation: from-left 5.6s cubic-bezier(.45, 0, .2, 1) infinite;
+}
+
+@keyframes from-right {
+  9% {
+    transform: translateX(62px);
+  }
+  27%, 100% {
+    transform: none;
+  }
+}
+
+@keyframes from-left {
+  9% {
+    transform: translateX(-62px);
+  }
+  27%, 100% {
+    transform: none;
+  }
+}
+
+.play .art .feed {
+  animation: feed 5.6s cubic-bezier(.5, 0, .2, 1) infinite;
+}
+
+@keyframes feed {
+  0%, 28% {
+    transform: none;
+  }
+  46%, 74% {
+    transform: translateY(-58px);
+  }
+  94%, 100% {
+    transform: none;
+  }
+}
+
+.art .tap {
+  fill: #fff6;
+  stroke: #fff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.play .art .tap {
+  animation: tap 5.6s ease-out infinite;
+}
+
+@keyframes tap {
+  0%, 50% {
+    opacity: 0;
+    transform: scale(.4);
+  }
+  57% {
+    opacity: .9;
+    transform: scale(.85);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* user experience: a visitor finds the way from one screen to the next */
+.art .route {
+  stroke: #e9f4ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 100 120;
+}
+
+.play .art .route {
+  animation: draw-route 5.6s cubic-bezier(.45, 0, .3, 1) infinite;
+}
+
+@keyframes draw-route {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  10% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  38%, 46% {
+    opacity: 1;
+    stroke-dashoffset: 52;
+  }
+  76%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.art .stop {
+  fill: #8cc2f44d;
+  stroke: #fff;
+  opacity: 0;
+}
+
+.play .art .stop {
+  animation: stop 5.6s ease-in-out infinite;
+}
+
+.play .art .s2 {
+  animation-name: stop-2;
+}
+
+.play .art .s3 {
+  animation-name: stop-3;
+}
+
+@keyframes stop {
+  0%, 3% {
+    opacity: 0;
+  }
+  10%, 15% {
+    opacity: 1;
+  }
+  29%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stop-2 {
+  0%, 27% {
+    opacity: 0;
+  }
+  38%, 48% {
+    opacity: 1;
+  }
+  63%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stop-3 {
+  0%, 64% {
+    opacity: 0;
+  }
+  76%, 88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.art .cursor {
+  fill: #fff;
+  stroke: #0c131b;
+  offset-path: path("M66 185C66 112 112 79 180 79S294 108 294 171");
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  offset-distance: 100%;
+}
+
+.play .art .cursor {
+  animation: travel 5.6s cubic-bezier(.45, 0, .3, 1) infinite;
+}
+
+@keyframes travel {
+  0% {
+    opacity: 1;
+    offset-distance: 100%;
+  }
+  5% {
+    opacity: 0;
+    offset-distance: 100%;
+  }
+  5.01% {
+    opacity: 0;
+    offset-distance: 0%;
+  }
+  10% {
+    opacity: 1;
+    offset-distance: 0%;
+  }
+  38%, 46% {
+    opacity: 1;
+    offset-distance: 48%;
+  }
+  76%, 100% {
+    opacity: 1;
+    offset-distance: 100%;
+  }
+}
+
+/* japanese: a character written stroke by stroke, in the order it is taught */
+.art .brush path {
+  stroke: #f4f9ff;
+  stroke-width: 13;
+  stroke-dasharray: 100 120;
+}
+
+.play .art .brush path {
+  animation: write 5.6s cubic-bezier(.45, 0, .3, 1) infinite;
+}
+
+.play .art .brush path:nth-child(2) {
+  animation-name: write-2;
+}
+
+.play .art .brush path:nth-child(3) {
+  animation-name: write-3;
+}
+
+.play .art .brush path:nth-child(4) {
+  animation-name: write-4;
+}
+
+.play .art .brush path:nth-child(5) {
+  animation-name: write-5;
+}
+
+@keyframes write {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  7% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  19%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write-2 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  20% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  32%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write-3 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  33% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  45%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write-4 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  46% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  58%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write-5 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  59% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  71%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* process: each pass is tighter and lands higher than the last */
+.art .soft {
+  stroke: #a9cdee80;
+}
+
+/* a wide, faint line under a bright one: a glow that costs nothing to move */
+.art .halo {
+  stroke: #7fb8ee;
+  stroke-width: 10;
+  stroke-opacity: .2;
+}
+
+.art .run {
+  stroke-dasharray: 100 120;
+}
+
+.art .run:not(.halo) {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.play .art .run {
+  animation: loops 5.6s cubic-bezier(.4, 0, .3, 1) infinite;
+}
+
+@keyframes loops {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  7% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  80%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.art .hub {
+  fill: #fff;
+  stroke: #7fb8ee;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.play .art .hub {
+  animation: arrive 5.6s ease-in-out infinite;
+}
+
+@keyframes arrive {
+  5%, 74% {
+    transform: scale(0);
+  }
+  84% {
+    transform: scale(1.5);
+  }
+  94%, 100% {
+    transform: scale(1);
+  }
+}
+
+/* quality: a scan passes every check, and the one that failed is put right */
+.art .ok {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 100 120;
+}
+
+.play .art .ok {
+  animation: check 5.6s ease-in-out infinite;
+}
+
+.play .art .c1 .ok {
+  animation-name: check-1;
+}
+
+.play .art .c2 .ok {
+  animation-name: check-2;
+}
+
+.play .art .c3 .ok {
+  animation-name: check-3;
+}
+
+.play .art .c4 .ok {
+  animation-name: check-4;
+}
+
+.play .art .cell .late {
+  animation-name: check-late;
+}
+
+@keyframes check {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  11% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  20%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-1 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  19.2% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  28.2%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-2 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  27.4% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  36.4%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-3 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  35.6% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  44.6%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-4 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  43.8% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  52.8%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-late {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  5% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  5.01% {
+    opacity: 0;
+    stroke-dashoffset: 108;
+  }
+  72% {
+    opacity: 1;
+    stroke-dashoffset: 108;
+  }
+  83%, 100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.art .bad {
+  stroke: #ecc987;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+.play .art .bad {
+  animation: bad 5.6s ease-in-out infinite;
+}
+
+@keyframes bad {
+  0%, 35% {
+    opacity: 0;
+  }
+  41%, 62% {
+    opacity: 1;
+  }
+  71%, 100% {
+    opacity: 0;
+  }
+}
+
+.art .scan {
+  opacity: 0;
+}
+
+.art .scan path:not(.halo) {
+  stroke: #e9f4ff;
+  stroke-width: 2;
+}
+
+.play .art .scan {
+  animation: scan 5.6s infinite;
+}
+
+@keyframes scan {
+  0%, 5% {
+    opacity: 0;
+    transform: none;
+    animation-timing-function: linear;
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(30px);
+    animation-timing-function: linear;
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(270px);
+    animation-timing-function: linear;
+  }
+  55%, 100% {
+    opacity: 0;
+    transform: translateX(300px);
+  }
+}
+
+/* The band rises into place once, one panel after another. */
+.band li {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: translate var(--move), opacity .9s calc(var(--i)*80ms), transform 1.2s calc(var(--i)*80ms) var(--e);
+}
+
+.band.in li {
+  opacity: 1;
+  transform: none;
 }
 
 /* projects */
@@ -2199,17 +3457,75 @@ footer li b {
   .gsec .hd {
     gap: 14px;
   }
-  .stage ul {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 1fr;
-    gap: 30px 0;
+  .how canvas {
+    top: 128px;
+    height: calc(100% - 128px - 232px);
   }
-  .stage li {
-    min-height: 180px;
-    padding-bottom: 34px;
+  .how .w {
+    padding-block: 88px 26px;
   }
-  .stage span {
-    font-size: 19px;
+  .how ol {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .how li {
+    min-height: 0;
+    padding-top: 13px;
+    font-size: clamp(17px, 5.2vw, 27px);
+  }
+  .stg {
+    min-height: min(100svh, 1100px);
+    padding-bottom: 20px;
+  }
+  .stg>.w>h2 {
+    font-size: min(10vw, 52px);
+  }
+  /* The same sliding, from top to bottom. */
+  .band {
+    --g: 5.4;
+    --fs: clamp(14.5px, 4.6vw, 24px);
+    max-height: none;
+    min-height: 400px;
+    border-radius: 24px;
+  }
+  .band li {
+    --art: min(66vw, 420px, 32svh);
+    inset: 0 0 auto;
+    width: 100%;
+    height: calc(100%*var(--g)/(var(--n) - 1 + var(--g)));
+    translate: 0 calc(100%*(var(--i)/var(--g) + var(--after)*var(--k)));
+  }
+  .band li+li {
+    box-shadow: inset 0 1px #ffffff12;
+  }
+  .band button {
+    translate: 0 calc(-100%*var(--shut)*var(--k));
+  }
+  .band .box {
+    translate: 0 calc(100%*var(--shut)*var(--k));
+  }
+  .band .box::before {
+    translate: none;
+  }
+  .band .fig {
+    translate: calc(var(--shut)*(50% - 16px - var(--art)*.1)) calc(var(--shut)*(50%/var(--g) - 43%));
+  }
+  .band .cap {
+    translate: 0 calc(var(--shut)*(50%/var(--g) - 100% + 30px + .57*var(--fs)));
+  }
+  .band b {
+    left: 18px;
+    bottom: 30px;
+    width: max-content;
+    font-size: var(--fs);
+    transform-origin: 0 50%;
+  }
+  .band .on b {
+    transform: scale(1.12);
+  }
+  .art {
+    top: 43%;
+    scale: .2;
   }
   header .w {
     grid-template-columns: auto 1fr auto;
@@ -2224,16 +3540,14 @@ footer li b {
     padding: 0 8px;
     font-size: 15.5px;
   }
-  .me {
-    font-size: 17px;
+  /* phones: the first name */
+  .sign {
+    width: 70px;
+    height: 38px;
   }
 
-  .me .long {
+  .sign .long {
     display: none;
-  }
-
-  .me .short {
-    display: inline;
   }
 
   #contact {
@@ -2378,6 +3692,16 @@ footer li b {
   }
 }
 
+/* a tablet held upright has room for the whole name */
+@media (min-width: 600px) {
+  .sign {
+    width: auto;
+  }
+  .sign .long {
+    display: inline;
+  }
+}
+
 @media (max-width: 374px) {
   header .w {
     padding-inline: 14px;
@@ -2401,6 +3725,16 @@ footer li b {
   }
   #contact-menu .ar {
     display: none;
+  }
+  .sign {
+    width: 58px;
+    height: 31px;
+  }
+  .band {
+    --g: 4;
+  }
+  .band li {
+    --art: min(56vw, 27svh);
   }
 }
 
@@ -2486,11 +3820,43 @@ footer li b {
   .ab p {
     font-size: 16px;
   }
-  .stage span {
-    font-size: clamp(15px, 1.9vw, 18px);
+  .how canvas {
+    top: 58px;
+    height: calc(100% - 58px - 92px);
   }
-  .stage li {
-    padding-inline: 4px;
+  .how .w {
+    padding-block: 72px 14px;
+  }
+  .how h2 {
+    font-size: 30px;
+  }
+  .how li {
+    min-height: 0;
+    padding-top: 12px;
+    font-size: clamp(15px, 2.1vw, 19px);
+  }
+  .stg {
+    padding-block: 72px 20px;
+  }
+  .stg>.w>h2 {
+    margin-bottom: 14px;
+  }
+  .band {
+    min-height: 240px;
+  }
+  .band b {
+    left: 10px;
+    bottom: 16px;
+    font-size: clamp(12.5px, 1.6vw, 15px);
+  }
+  .band .on b {
+    transform: scale(1.35);
+  }
+  .band li {
+    --art: min(28vw, 50svh);
+  }
+  .band {
+    --g: 2;
   }
   .ph {
     padding-top: 110px;
@@ -2534,11 +3900,17 @@ footer li b {
     animation-duration: 0s!important;
     animation-delay: 0s!important;
   }
-  .say {
+  .say,
+  .how {
     height: auto;
   }
-  .say .pin {
+  .say .pin,
+  .how .pin {
     position: relative;
+  }
+  .how li {
+    --p: 1;
+    color: var(--fg);
   }
   *,
   ::before,

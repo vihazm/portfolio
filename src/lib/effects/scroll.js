@@ -77,26 +77,6 @@ export function growToFullWidth(frame, scope) {
   });
 }
 
-/* Words light up one by one as the line moves up the screen. */
-export function lightWords(line, scope) {
-  const words = $$(".wd", line);
-  if (prefersReducedMotion()) {
-    words.forEach((word) => word.classList.add("on"));
-    return;
-  }
-  const place = scope.place(line);
-  let shown = -1;
-  scope.live(() => {
-    const progress = clamp(
-      (view.height * 0.86 - place.top) / (view.height * 0.5 + place.height * 0.5)
-    );
-    const lit = Math.ceil(progress * words.length + 0.5);
-    if (lit === shown) return;
-    shown = lit;
-    words.forEach((word, i) => word.classList.toggle("on", i < lit));
-  });
-}
-
 /* Header gains a blurred background once the page has moved. */
 export function solidWhenScrolled(header, scope) {
   let solid = null;
