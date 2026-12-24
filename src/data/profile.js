@@ -2,6 +2,15 @@ export const profile = {
   displayName: "M. Vihas Sanchith",
   positioning:
     "I build intuitive software experiences that connect thoughtful engineering with how people actually use technology.",
+  headline: "Building software that feels obvious to use.",
+  aboutHeadline: "Technically sound, and intuitive to use.",
+  statement: [
+    "From coursework to shipped product.",
+    "I build things that hold up,",
+    "stay simple to use,",
+    "and are built around real people, not just requirements.",
+  ],
+  availability: "Currently looking for an internship opportunity",
   email: "vihassanchith5@gmail.com",
   phone: "+94770755660",
   linkedin: "https://www.linkedin.com/in/vihas-manimeldura-600222362",
@@ -28,6 +37,17 @@ export const profile = {
     "Quality Assurance",
   ],
 
+  journey: [
+    { when: "Year 1", what: "Starting out: first steps into software engineering." },
+    { when: "Year 2", what: "Led HomeHero, developed Northstar Rentals, developed GlobalNews." },
+    {
+      when: "Now",
+      what: "Year 3 at LNBTI, deepening frontend, mobile and UX-focused engineering with industry experience.",
+      current: true,
+    },
+    { when: "2028", what: "Expected graduation, BSc (Hons) Software Engineering." },
+  ],
+
   education: {
     school: "LNBTI",
     program: "BSc (Hons) Software Engineering",
@@ -48,3 +68,16 @@ export const profile = {
     { value: "2028", label: "Expected grad" },
   ],
 };
+
+export const contacts = [
+  {
+    label: "Email",
+    value: profile.email,
+    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`,
+    external: true,
+  },
+  { label: "LinkedIn", value: "vihas-manimeldura", href: profile.linkedin, external: true },
+  { label: "Phone", value: "+94 77 075 5660", href: `tel:${profile.phone}`, external: false },
+];
+
+export const technologies = [...new Set(Object.values(profile.stack).flat())];

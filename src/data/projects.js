@@ -1,12 +1,15 @@
 export const projects = [
   {
     slug: "sprpta-complaints",
+    shortTitle: "SPRPTA Complaints",
+    year: "2026/27",
+    kind: "Group project, real client",
     title: "SPRPTA Public Complaint and Suggestion Management System",
     inProgress: true,
     summary:
       "One place for the Southern Provincial Road Passenger Transport Authority to receive, track and resolve public complaints and suggestions about bus and trishaw services.",
     tags: ["Next.js", "Python/FastAPI", "PostgreSQL", "pgvector"],
-    status: "2026/2027 · Group project (real client) · In progress",
+    status: "2026/2027, Group project (real client), In progress",
     problem:
       "Complaints about bus and trishaw services in Galle, Matara and Hambantota reach our client, the Southern Provincial Road Passenger Transport Authority (SPRPTA) in Sri Lanka by email, letter, WhatsApp and SMS. They are handled by hand, with no consistent tracking, deadlines or record of what was decided. This system gives the authority one place to manage the whole process.",
     role:
@@ -14,11 +17,15 @@ export const projects = [
   },
   {
     slug: "homehero",
+    shortTitle: "HomeHero",
+    year: "2026",
+    kind: "University team project",
+    leadImage: "/resources/homehero/landing-hero.webp",
     title: "HomeHero",
     summary:
       "Connects Sri Lankan households with verified home service providers, and gives providers one place to manage jobs, memberships and earnings.",
     tags: ["React", "Node.js", "Express", "PostgreSQL"],
-    status: "2026 · University team project · Completed",
+    status: "2026, University team project, Completed",
     liveUrl: "https://home-hero-version5-0.vercel.app",
     githubUrl: "https://github.com/visal2057/homeHeroVersion5.0.git",
     problem:
@@ -46,10 +53,14 @@ export const projects = [
   },
   {
     slug: "news-app",
+    shortTitle: "GlobalNews",
+    year: "2026",
+    kind: "Solo project",
+    leadImage: "/resources/news-app/landing-hero.webp",
     title: "GlobalNews",
     summary: "A news aggregator that lets users filter articles by keyword, date, source, and language, then view them on their original publisher's site.",
     tags: ["React", "Express.js", "Node.js", "NewsAPI", "Headless UI", "Vite"],
-    status: "2026 · Solo project · Completed",
+    status: "2026, Solo project, Completed",
     liveUrl: "https://global-news-by-vihazm.vercel.app/",
     githubUrl: "https://github.com/vihazm/GlobalNews.git",
     problem:
@@ -66,7 +77,7 @@ export const projects = [
     challenges:
       "The main technical wrinkle was theming across portaled UI: Headless UI renders dropdown menus outside the app's DOM tree, so CSS scoped to the themed container didn't reach them, requiring the theme attribute to be duplicated onto the document root. Building a recognizable rotating globe without a 3D graphics library also took iteration — approximating continents as lat/lon ellipses on a Fibonacci-distributed point sphere, then hand-tuning per-theme color/glow/atmosphere values so it read well in both light and dark mode.",
     outcome:
-      "A working local full-stack app: an Express backend on port 5000 that proxies and filters NewsAPI queries, and a Vite/React frontend with keyword/date/source/language search, quick-search category chips (Technology, Business, Sports, Health, Entertainment), a light/dark theme toggle, and an animated globe hero background. Not yet deployed — API key and backend URL are currently hardcoded to localhost, so productionizing (env-based API URL, deployed backend) is the main remaining step before a live demo link.",
+      "A working full-stack app, deployed with a live demo: an Express backend that proxies and filters NewsAPI queries, and a Vite/React frontend with keyword/date/source/language search, quick-search category chips (Technology, Business, Sports, Health, Entertainment), a light/dark theme toggle, and an animated globe hero background.",
     images: [
       { src: "/resources/news-app/landing-hero.webp", alt: "GlobalNews dark-mode landing page with search form" },
       { src: "/resources/news-app/search-results.webp", alt: "GlobalNews search results grid" },
@@ -75,11 +86,15 @@ export const projects = [
   },
   {
     slug: "northstar-rentals",
+    shortTitle: "Northstar Rentals",
+    year: "2025/26",
+    kind: "Solo project",
+    leadImage: "/resources/northstar-rentals/view-fleet.webp",
     title: "Northstar Rentals",
     summary:
       "A desktop system for an exotic/luxury car rental business to manage its fleet, reservations, customers, and staff access from one place.",
     tags: ["C#", "WinForms", "PostgreSQL", "Npgsql"],
-    status: "2025/2026 · Solo project · Completed",
+    status: "2025/2026, Solo project, Completed",
     githubUrl: "https://github.com/vihazm/NorthstarCollection_portal.git",
     problem:
       "NorthstarCollection Portal was built to give a small exotic/luxury car rental business a single desktop system for running day-to-day operations — tracking the fleet, taking reservations, managing customers, and giving staff role-appropriate access — instead of juggling spreadsheets or ad hoc records for cars, bookings, and staff logins.",
@@ -104,11 +119,17 @@ export const projects = [
   },
   {
     slug: "goldspice",
+    shortTitle: "GoldSpice",
+    year: "2025",
+    kind: "Solo project",
+    leadImage: "/resources/goldspice/login.webp",
+    // Part of the picture to keep in view in the projects list (across, down).
+    leadFocus: "50% 29%",
     title: "GoldSpice",
     summary:
       "A desktop point-of-sale and store management app for a Ceylon spice business, with separate logins for admins, managers and cashiers.",
     tags: ["NetBeans", "Java", "MySQL"],
-    status: "2025 · Solo project · Completed",
+    status: "2025, Solo project, Completed",
     githubUrl: "https://github.com/vihazm/goldspice-pos",
     problem:
       "Small spice shops often track stock, prices and sales by hand, which leads to mistakes and no clear view of how the business is doing. GoldSpice is a desktop point-of-sale and store management app for a conceptual Ceylon spice business with the same name. It has separate logins for admins, managers and cashiers, so each person only sees the tools they need.",
@@ -135,4 +156,12 @@ export const projects = [
   },
 ];
 
-export const homeFeaturedSlugs = ["homehero", "news-app", "northstar-rentals"];
+export const getProject = (slug) => projects.find((p) => p.slug === slug);
+
+export const getNextProject = (slug) =>
+  projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];
+
+export const getLeadImage = (project) =>
+  project.images?.find((image) => image.src === project.leadImage);
+
+export const getState = (project) => (project.inProgress ? "In progress" : "Completed");

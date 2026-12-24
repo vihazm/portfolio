@@ -1,10 +1,10 @@
-import { JetBrains_Mono } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import Light from "@/components/Light";
+import SiteHeader from "@/components/SiteHeader";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
 });
 
@@ -14,13 +14,21 @@ export const metadata = {
     "Portfolio of M. Vihas Sanchith, a Software Engineering undergraduate building intuitive, UX-focused software.",
 };
 
+export const viewport = {
+  themeColor: "#07090d",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">
-        <Nav />
-        <main className="flex-1">{children}</main>
-        <Footer />
+    <html lang="en" className={interTight.variable}>
+      <body>
+        <noscript>
+          <style>{".rv,.fr .de,.field li{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+        </noscript>
+        <Light />
+        <SiteHeader />
+        <main>{children}</main>
       </body>
     </html>
   );

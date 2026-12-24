@@ -1,85 +1,78 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Mail, Phone, UserCircle } from "lucide-react";
-import { profile } from "@/data/profile";
+import { contacts } from "@/data/profile";
+import { followPointer } from "@/lib/pointer";
+import { ArrowOut, Chevron, Envelope, Handset, LinkedIn } from "./Icons";
 
-const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-  profile.email
-)}`;
+const icons = { Email: Envelope, LinkedIn, Phone: Handset };
 
-const options = [
-  { key: "gmail", label: "gmail", href: gmailComposeUrl, Icon: Mail, external: true },
-  { key: "linkedin", label: "linkedin", href: profile.linkedin, Icon: UserCircle, external: true },
-  { key: "phone", label: "phone", href: `tel:${profile.phone}`, Icon: Phone, external: false },
-];
-
-export default function ContactMenu({ className = "", align = "right" }) {
+export default function ContactMenu() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
-  const reduce = useReducedMotion();
+  const buttonRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
-
-    function handlePointer(e) {
-      if (rootRef.current && !rootRef.current.contains(e.target)) {
-        setOpen(false);
-      }
-    }
-    function handleKey(e) {
-      if (e.key === "Escape") setOpen(false);
-    }
-
-    document.addEventListener("mousedown", handlePointer);
-    document.addEventListener("keydown", handleKey);
+    const onPointerDown = (e) => {
+      if (!rootRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", handlePointer);
-      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
   return (
-    <div ref={rootRef} className={`relative ${className}`}>
+    <div className="cta" ref={rootRef}>
       <button
+        ref={buttonRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu"
+        id="contact"
+        className="aura"
         aria-expanded={open}
-        className="btn-contact"
+        aria-controls="contact-menu"
+        onClick={() => setOpen((v) => !v)}
+        onPointerMove={followPointer}
       >
-        get in touch
+        <span className="long">Get in touch</span>
+        <span className="short">Contact</span>
+        <i className="turn" aria-hidden="true">
+          <Chevron />
+        </i>
       </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.95, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            role="menu"
-            className={`absolute top-[calc(100%+10px)] z-50 w-[208px] rounded-xl border border-border bg-surface p-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.5)] ${
-              align === "left" ? "left-0 origin-top-left" : "right-0 origin-top-right"
-            }`}
-          >
-            {options.map(({ key, label, href, Icon, external }) => (
-              <a
-                key={key}
-                href={href}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 h-11 rounded-lg px-3.5 text-[13.5px] text-foreground transition-colors hover:bg-surface-alt hover:text-accent"
-              >
-                <Icon size={16} strokeWidth={1.75} />
-                {label}
-              </a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        id="contact-menu"
+        data-open={open || undefined}
+        inert={!open}
+        onPointerMove={followPointer}
+      >
+        {contacts.map(({ label, value, href, external }) => {
+          const Icon = icons[label];
+          return (
+            <a
+              key={label}
+              href={href}
+              onClick={() => setOpen(false)}
+              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <i aria-hidden="true">
+                <Icon />
+              </i>
+              <b>{label}</b>
+              <span>{value}</span>
+              <ArrowOut />
+            </a>
+          );
+        })}
+      </div>
     </div>
   );
 }
