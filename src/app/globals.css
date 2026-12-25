@@ -3039,6 +3039,202 @@ button.handset {
   }
 }
 
+/* Ledge's download button. The movement is in lib/effects/ledge.js. */
+.apk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 20px 0 16px;
+  border-radius: 99px;
+  overflow: hidden;
+  isolation: isolate;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg);
+  background: linear-gradient(#1d2936e6, #111922e6);
+  box-shadow: inset 0 0 0 1px #ffffff24, inset 0 1px 0 #ffffff1f, 0 10px 30px -14px #7fb8ee80;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow .5s, scale .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.apk:focus-visible {
+  border-radius: 99px;
+}
+
+.apk-mark {
+  position: relative;
+  flex: none;
+  width: 23px;
+  height: 26px;
+}
+
+/* The lower arm of the L. Its hidden length slides out from behind the corner. */
+.apk-foot {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 400px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.apk-foot i {
+  position: absolute;
+  right: 385px;
+  width: 400px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(#8bb1f1, #7ba6ee);
+}
+
+.apk-roll {
+  position: absolute;
+  left: 9.5px;
+  bottom: 6px;
+  width: 9px;
+  height: 9px;
+}
+
+/* The light the ball carries with it. */
+.apk-roll::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(closest-side, #9cc6ff6b, transparent);
+  opacity: .4;
+  transition: opacity .5s;
+}
+
+.apk-ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  transform-origin: 50% 100%;
+  transition: scale .45s cubic-bezier(.3, 1.9, .5, 1);
+  animation: apk-land .6s .55s backwards;
+}
+
+@keyframes apk-land {
+  0% {
+    transform: translateY(-44px);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+  46% {
+    transform: none;
+    animation-timing-function: cubic-bezier(.333, .667, .667, 1);
+  }
+  65% {
+    transform: translateY(-7px);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+  84% {
+    transform: none;
+    animation-timing-function: cubic-bezier(.333, .667, .667, 1);
+  }
+  92% {
+    transform: translateY(-1.2px);
+    animation-timing-function: cubic-bezier(.333, 0, .667, .333);
+  }
+}
+
+.apk-label {
+  display: grid;
+  transition: translate .5s var(--e);
+}
+
+.apk-words {
+  grid-area: 1/1;
+  white-space: pre;
+}
+
+.apk-words i {
+  display: inline-block;
+  font-style: normal;
+}
+
+.apk-words + .apk-words i {
+  opacity: 0;
+}
+
+/* The words make room for the ledge below them. */
+.apk[data-sent] .apk-label {
+  translate: 0 -3px;
+}
+
+.apk[data-sent] {
+  box-shadow: inset 0 0 0 1px #b5d3ee73, inset 0 1px 0 #ffffff33, 0 10px 38px -8px #7fb8eecc;
+}
+
+.apk[data-sent] .apk-roll::before {
+  opacity: 1;
+}
+
+.apk[data-down] {
+  scale: .96;
+  transition-duration: .5s, .14s;
+}
+
+.apk[data-down] .apk-ball {
+  scale: 1.22 .74;
+  transition-duration: .1s;
+}
+
+.apk-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Touch screens keep a hover after a tap, so only a real pointer gets one. */
+@media (hover: hover) {
+  .apk:hover {
+    box-shadow: inset 0 0 0 1px #b5d3ee66, inset 0 1px 0 #ffffff33, 0 10px 34px -10px #7fb8eeb3;
+  }
+
+  .apk:hover .apk-roll::before {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 419px) {
+  /* both buttons fit on one line */
+  .handheld .row {
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .handheld .btn {
+    padding: 0 16px;
+  }
+
+  .apk {
+    gap: 7px;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apk,
+  .apk * {
+    animation: none;
+    transition: none;
+  }
+
+  .apk[data-down],
+  .apk[data-down] .apk-ball {
+    scale: 1;
+  }
+}
+
 /* project details */
 .dt {
   padding-top: clamp(130px, 19svh, 190px);

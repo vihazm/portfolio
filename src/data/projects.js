@@ -59,6 +59,7 @@ export const projects = [
     tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "SQLite", "DataStore", "Coroutines", "MVVM"],
     status: "2026, Personal project, Version 1.0 complete",
     githubUrl: "https://github.com/vihazm/ledge.git",
+    apkUrl: "/downloads/Ledge-1.0.apk",
     problem:
       "Keeping track of everyday spending only works if adding an expense is quick and the result is easy to read. Many budgeting apps ask for an account or bury the basics under features most people never use. Ledge does one job: record what you spend, compare it with a monthly budget and show where it went, with everything kept on the phone.",
     role:
@@ -74,7 +75,7 @@ export const projects = [
     challenges:
       "Dragging along the chart felt rough because the whole Home screen was rebuilt for every day the finger passed. The fix was to update only the total and the marker during the drag, and refresh the list once the finger pauses. In the development build, the slowest 10% of frames went from 93 ms or more to about 20 ms or more. Next time I would measure on a real phone from the start, because the emulator was too slow on my PC to judge smoothness.",
     outcome:
-      "Work started on 3rd December 2026 and version 1.0 was complete on 25 December. It covers adding and editing expenses, past months, search, filters, custom categories, budgets, category and weekly summaries, and CSV export. All 35 automated tests pass, covering the calculations, the database and the change from one month to the next, and the main flows were checked on a real phone. It supports Android 7 and newer. The next step is a signed APK to share directly.",
+      "Work started on 3rd December 2026 and version 1.0 was complete on 25 December. It covers adding and editing expenses, past months, search, filters, custom categories, budgets, category and weekly summaries, and CSV export. All 35 automated tests pass, covering the calculations, the database and the change from one month to the next, and the main flows were checked on a real phone. It supports Android 7 and newer. A signed APK can be downloaded from this page.",
     images: [
       { src: "/resources/ledge/splash.webp", alt: "Ledge opening screen with its logo, an L with a ball resting on it" },
       { src: "/resources/ledge/empty-home.webp", alt: "Ledge home screen before any expenses are added" },

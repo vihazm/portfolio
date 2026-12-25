@@ -6,6 +6,7 @@ import InView from "@/components/InView";
 import Lightbox from "@/components/Lightbox";
 import PageShell from "@/components/PageShell";
 import ProjectPicture from "@/components/ProjectPicture";
+import ApkButton from "@/components/projects/ApkButton";
 import BackToProjects from "@/components/projects/BackToProjects";
 import GrowingFrame from "@/components/projects/GrowingFrame";
 import Screenshots from "@/components/projects/Screenshots";
@@ -45,6 +46,7 @@ function Links({ project }) {
           GitHub repo <ArrowOut />
         </a>
       )}
+      {project.apkUrl && <ApkButton href={project.apkUrl} />}
       {project.inProgress && (
         <span className="wip">
           <i />
