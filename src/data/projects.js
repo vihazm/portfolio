@@ -37,6 +37,54 @@ export const projects = [
     ],
   },
   {
+    slug: "ledge",
+    shortTitle: "Ledge",
+    year: "2026",
+    kind: "Personal project",
+    title: "Ledge",
+    leadImage: "/resources/ledge/splash.webp",
+    // Tall phone screenshots. These stand side by side in the picture, left to right,
+    // with the middle one tallest. Narrow frames show only the middle three.
+    phone: true,
+    showcase: [
+      "/resources/ledge/summary.webp",
+      "/resources/ledge/home.webp",
+      "/resources/ledge/splash.webp",
+      "/resources/ledge/new-expense.webp",
+      "/resources/ledge/settings.webp",
+    ],
+    inProgress: false,
+    summary:
+      "A small, offline expense planner for Android. Add what you spend in a few taps, see how the month compares with your budget, and find out where the money went. No account, no ads and no internet needed.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "SQLite", "DataStore", "Coroutines", "MVVM"],
+    status: "2026, Personal project, Version 1.0 complete",
+    githubUrl: "https://github.com/vihazm/ledge.git",
+    problem:
+      "Keeping track of everyday spending only works if adding an expense is quick and the result is easy to read. Many budgeting apps ask for an account or bury the basics under features most people never use. Ledge does one job: record what you spend, compare it with a monthly budget and show where it went, with everything kept on the phone.",
+    role:
+      "This is a solo project. I came up with the idea and the name, set the scope and chose the design direction. I decided what went into version 1.0, had it tested on my own phone and manage the GitHub repository. I chose to keep the app offline and to share it outside Google Play for now.",
+    decisions: [
+      "Offline by design — Expenses are stored on the phone in a Room database, with budgets in DataStore. The app has no server or login and asks for no permissions. A CSV export gives users a copy of their data to open in Excel or Google Sheets.",
+      "A chart you can touch — Home shows the month as a rising line against the budget and an even spending pace. Dragging along it shows the total and expenses for any day, and the line turns warm once it passes the budget.",
+      "Budgets that respect the past — A budget carries forward until it is changed, so setting a new one never rewrites how earlier months went.",
+      "Hard to lose data by accident — Swiping to delete can be undone, tapping Save repeatedly still adds one expense, and deleting a category moves its expenses to Other instead of removing them.",
+      "Motion with a purpose — The logo is an L that is also a ledge with a ball resting on it, and it builds itself when the app opens. Totals roll like an odometer and the chart bends into its new shape. It is all built with Compose's own animation tools, and the opening is skipped when animations are turned off on the phone.",
+      "Readable for everyone — Layouts were checked at twice the normal text size, where long amounts shrink to fit instead of being cut off. Buttons and charts have labels for screen readers.",
+    ],
+    challenges:
+      "Dragging along the chart felt rough because the whole Home screen was rebuilt for every day the finger passed. The fix was to update only the total and the marker during the drag, and refresh the list once the finger pauses. In the development build, the slowest 10% of frames went from 93 ms or more to about 20 ms or more. Next time I would measure on a real phone from the start, because the emulator was too slow on my PC to judge smoothness.",
+    outcome:
+      "Work started on 3rd December 2026 and version 1.0 was complete on 25 December. It covers adding and editing expenses, past months, search, filters, custom categories, budgets, category and weekly summaries, and CSV export. All 35 automated tests pass, covering the calculations, the database and the change from one month to the next, and the main flows were checked on a real phone. It supports Android 7 and newer. The next step is a signed APK to share directly.",
+    images: [
+      { src: "/resources/ledge/splash.webp", alt: "Ledge opening screen with its logo, an L with a ball resting on it" },
+      { src: "/resources/ledge/empty-home.webp", alt: "Ledge home screen before any expenses are added" },
+      { src: "/resources/ledge/new-expense.webp", alt: "Ledge new expense form" },
+      { src: "/resources/ledge/home.webp", alt: "Ledge home screen with this month's spending and recent expenses" },
+      { src: "/resources/ledge/summary.webp", alt: "Ledge summary of spending by category" },
+      { src: "/resources/ledge/settings.webp", alt: "Ledge settings with budget, categories and CSV export" },
+    ],
+  },
+  {
     slug: "homehero",
     shortTitle: "HomeHero",
     year: "2026",

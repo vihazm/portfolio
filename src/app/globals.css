@@ -2924,6 +2924,121 @@ footer li b {
   height: 86%;
 }
 
+/* phone screenshots stand side by side inside the wide frames */
+.pic.phone {
+  position: relative;
+  container-type: size;
+  background: linear-gradient(120deg, #1a2230, #0c1016 60%);
+}
+
+.phones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.2cqw;
+  /* the middle phone's height: it fills the frame unless the frame is too narrow for all of them */
+  --tall: min(92cqh, 43cqw);
+}
+
+.handset {
+  flex: none;
+  display: block;
+  height: var(--tall);
+  aspect-ratio: 954/2000;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--tall)*.035);
+  overflow: hidden;
+  background: #121316;
+  box-shadow: 0 0 0 1px #ffffff24, 0 24px 60px -24px #000;
+}
+
+button.handset {
+  cursor: zoom-in;
+}
+
+.handset.d1 {
+  height: calc(var(--tall)*.88);
+}
+
+.handset.d2 {
+  height: calc(var(--tall)*.76);
+}
+
+.pic.phone .handset img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none !important;
+}
+
+/* a narrow frame has room for three */
+@container (max-aspect-ratio: 9/5) {
+  .phones {
+    --tall: min(92cqh, 66cqw);
+  }
+
+  .handset.d2 {
+    display: none;
+  }
+}
+
+/* a phone app's page opens with the words beside the screens, so both fit on the first view */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .dt.handheld {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    max-width: 1400px;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 96px clamp(20px, 4.4vw, 64px) 32px;
+    text-align: left;
+  }
+
+  .dt.handheld .w {
+    width: 100%;
+    padding: 0;
+  }
+
+  .dt.handheld h1 {
+    margin: 0;
+  }
+
+  .dt.handheld .sum {
+    margin-inline: 0;
+  }
+
+  .dt.handheld .row {
+    justify-content: flex-start;
+  }
+
+  .dt.handheld .grow {
+    margin: 0;
+    padding: 0;
+  }
+
+  .dt.handheld .grow .pic {
+    height: min(660px, 100svh - 128px);
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    cursor: auto;
+  }
+}
+
+/* the wide frame is too short for phone screenshots on a narrow screen */
+@media (max-width: 599px) {
+  .grow .pic.phone {
+    aspect-ratio: 6/5;
+  }
+}
+
 /* project details */
 .dt {
   padding-top: clamp(130px, 19svh, 190px);
@@ -3032,6 +3147,12 @@ footer li b {
 
 .gal {
   padding-block: clamp(50px, 7vw, 100px);
+}
+
+.gal.phone .sh {
+  /* never taller than the window */
+  width: min(320px, 68vw, (100svh - 240px)*.477);
+  aspect-ratio: 954/2000;
 }
 
 .gal .track {

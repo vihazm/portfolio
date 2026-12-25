@@ -75,7 +75,7 @@ export default async function ProjectDetail({ params }) {
   return (
     <PageShell footer={false}>
       <Lightbox images={images}>
-        <section className="dt">
+        <section className={project.phone ? "dt handheld" : "dt"}>
           <div className="w">
             <ViewTransition
               name={`title-${project.slug}`}
@@ -115,7 +115,7 @@ export default async function ProjectDetail({ params }) {
           <Section heading="My role and scope">{project.role}</Section>
         </div>
 
-        {images.length > 0 && <Screenshots images={images} />}
+        {images.length > 0 && <Screenshots images={images} phone={project.phone} />}
 
         <div className="w">
           {project.decisions && (

@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { Chevron } from "../Icons";
 import { ZoomButton } from "../Lightbox";
 
-export default function Screenshots({ images }) {
+export default function Screenshots({ images, phone = false }) {
   const trackRef = useRef(null);
 
   const move = (direction) => {
@@ -21,16 +21,16 @@ export default function Screenshots({ images }) {
   };
 
   return (
-    <section className="gal" aria-label="Screenshots">
+    <section className={phone ? "gal phone" : "gal"} aria-label="Screenshots">
       <div className="track" ref={trackRef}>
         {images.map((image, i) => (
           <ZoomButton key={image.src} index={i} className="sh" label={image.alt}>
             <Image
               src={image.src}
               alt={image.alt}
-              width={1900}
-              height={872}
-              sizes="(max-width: 1050px) 80vw, 840px"
+              width={phone ? 954 : 1900}
+              height={phone ? 2000 : 872}
+              sizes={phone ? "320px" : "(max-width: 1050px) 80vw, 840px"}
             />
           </ZoomButton>
         ))}
